@@ -136,3 +136,18 @@ export class Scene3D extends THREE.Scene {
 }
 ```
 
+## テクスチャをロードする
+
+```javascript
+	loadTexture(scene: g.Scene, assetId: string): THREE.CanvasTexture | null {
+		const image = scene.asset.getImageById(assetId);
+		if (!image) {
+			return null;
+		}
+		const surface = image.asSurface();
+		if (!surface) {
+			return null;
+		}
+		return new THREE.CanvasTexture(surface._drawable);
+	}
+```
